@@ -1,0 +1,310 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Morris Kirimi Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Portfolio website of Morris Kirimi, a photographer, videographer and Swahili storyteller based in Mombasa, Kenya. Separate pages for photography, videography, graphic design, storytelling and voice, and digital marketing results, plus an about and contact page. Photo galleries with camera-style captions, video links and campaign figures. Dark and light themes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: fixed left rail of disciplines beside a content column; the rail becomes a scrolling tab strip on phones.
+   Motif: viewfinder corner marks on image frames, EXIF-style mono captions. */
+:root{
+  --bg:#EEF1F4; --surface:#FFFFFF; --fg:#111A22; --muted:#56636F; --line:#D3DAE1;
+  --accent:#3347B0; --accent-fg:#FFFFFF; --tag:#B8790F;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1318; --surface:#161C23; --fg:#E8ECF1; --muted:#97A3AF; --line:#27313B;
+    --accent:#93A5FF; --accent-fg:#0E1318; --tag:#E0A53C; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1318; --surface:#161C23; --fg:#E8ECF1; --muted:#97A3AF; --line:#27313B;
+  --accent:#93A5FF; --accent-fg:#0E1318; --tag:#E0A53C; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.shell{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:56px;padding-block:32px 64px}
+.rail{position:sticky;top:32px;align-self:start;display:flex;flex-direction:column;gap:28px}
+.brand{font-family:var(--display);font-weight:700;font-size:1.5rem;line-height:1.1;text-decoration:none;color:var(--fg)}
+.brand small{display:block;font-family:var(--mono);font-weight:400;font-size:.72rem;color:var(--muted);margin-top:8px;letter-spacing:.04em}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:block;padding:9px 12px;border-radius:6px;color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem}
+.nav a:hover{color:var(--fg);background:var(--surface)}
+.nav a[aria-current="page"]{color:var(--accent-fg);background:var(--accent)}
+.theme{align-self:start;font:inherit;font-size:.8rem;font-family:var(--mono);background:none;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+.theme:hover{color:var(--fg)}
+main{min-width:0}
+.view{display:none}
+.view.on{display:block}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;margin:0 0 16px;text-wrap:balance;letter-spacing:-.01em}
+h2{font-family:var(--display);font-weight:700;font-size:1.35rem;line-height:1.2;margin:48px 0 14px;text-wrap:balance}
+.lede{font-size:1.12rem;color:var(--muted);max-width:62ch;margin:0 0 8px}
+p{max-width:66ch;margin:0 0 14px}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--tag);margin:0 0 14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:28px}
+.tile{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;text-decoration:none;color:var(--fg)}
+.tile:hover{border-color:var(--accent)}
+.tile b{font-family:var(--display);font-size:1.15rem;display:block;margin-bottom:6px}
+.tile span{color:var(--muted);font-size:.93rem;display:block}
+.kit{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px 20px;margin:0;border-top:1px solid var(--line);padding-top:16px}
+.kit dt{font-family:var(--mono);font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.kit dd{margin:0}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.frame{margin:0;min-width:0}
+.shot{position:relative;aspect-ratio:4/5;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:4px;overflow:hidden;display:block;width:100%;padding:0;font:inherit;color:inherit;text-align:center}
+.shot.wide{aspect-ratio:3/2}
+button.shot{cursor:zoom-in}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot::before,.shot::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--accent);opacity:.8;pointer-events:none;z-index:1}
+.shot::before{top:10px;left:10px;border-right:0;border-bottom:0}
+.shot::after{bottom:10px;right:10px;border-left:0;border-top:0}
+.empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.74rem;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;padding:20px}
+figcaption{padding-top:10px;font-size:.92rem}
+figcaption b{display:block;font-weight:600}
+.exif{font-family:var(--mono);font-size:.74rem;color:var(--muted);letter-spacing:.02em;display:block;margin-top:3px}
+.videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.vid{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.vid b{font-family:var(--display);font-size:1.1rem}
+.vid span{color:var(--muted);font-size:.93rem}
+.vid .role{font-family:var(--mono);font-size:.74rem;color:var(--muted)}
+.vid a{font-weight:600;margin-top:auto;padding-top:8px}
+.vid .pending{font-family:var(--mono);font-size:.74rem;color:var(--tag);margin-top:auto;padding-top:8px;text-transform:uppercase;letter-spacing:.05em}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.stat{border-top:2px solid var(--accent);padding-top:12px}
+.stat b{display:block;font-family:var(--display);font-size:2.1rem;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{display:block;color:var(--muted);font-size:.9rem;margin-top:6px}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;min-width:480px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);font-size:.94rem}
+th{font-family:var(--mono);font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:500}
+ul.plain{padding-left:1.1rem;margin:0 0 14px;max-width:66ch}
+ul.plain li{margin-bottom:6px}
+.job{border-top:1px solid var(--line);padding:14px 0}
+.job b{font-weight:600}
+.job .when{font-family:var(--mono);font-size:.78rem;color:var(--muted);display:block}
+.contact{display:grid;gap:10px;max-width:520px}
+.crow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.crow span{font-family:var(--mono);font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;min-width:70px}
+.crow code{font-family:var(--body);overflow-wrap:anywhere;user-select:all}
+.copy{margin-left:auto;font:inherit;font-size:.82rem;background:none;color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer}
+.note{font-size:.9rem;color:var(--muted);max-width:66ch}
+.lightbox{position:fixed;inset:0;background:rgba(5,8,11,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:24px}
+.lightbox.on{display:flex}
+.lightbox img{max-width:100%;max-height:100%;object-fit:contain}
+.lightbox button{position:absolute;top:16px;right:16px;font:inherit;background:#fff;color:#111;border:0;border-radius:6px;padding:8px 14px;cursor:pointer}
+@media (max-width:820px){
+  .shell{grid-template-columns:minmax(0,1fr);gap:20px;padding-block:20px 48px}
+  .rail{position:static;gap:14px}
+  .nav{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:6px}
+  .nav a{white-space:nowrap;border:1px solid var(--line)}
+  .kit{grid-template-columns:minmax(0,1fr);gap:2px}
+  .kit dd{margin-bottom:12px}
+  h2{margin-top:36px}
+}
+@media (prefers-reduced-motion:no-preference){.view.on{animation:in .25s ease-out}@keyframes in{from{opacity:.4}to{opacity:1}}}
+</style>
+
+<div class="shell">
+  <aside class="rail">
+    <a class="brand" href="#home">Morris Kirimi<small>PHOTO · VIDEO · STORY<br>MOMBASA, KENYA</small></a>
+    <nav class="nav" id="nav" aria-label="Portfolio sections"></nav>
+    <button class="theme" id="theme" type="button">Switch theme</button>
+  </aside>
+  <main id="main"></main>
+</div>
+<div class="lightbox" id="lb" role="dialog" aria-label="Photo viewer"><button type="button" id="lbx">Close</button><img alt=""></div>
+
+<script>
+const PAGES=[
+ ["home","Home"],["photography","Photography"],["videography","Videography"],
+ ["graphic-design","Graphic design"],["storytelling","Storytelling & voice"],
+ ["marketing","Digital marketing"],["about","About & contact"]
+];
+
+/* To add a photo: put the file in photos/ and set src, e.g. src:"photos/studio-01.jpg". */
+const PHOTOS=[
+ {title:"Studio portrait",exif:"Canon R7 · 18–50mm · studio strobes",src:""},
+ {title:"Institutional event coverage",src:""},
+ {title:"Workshop and training coverage",src:"",wide:true},
+ {title:"Group photograph",src:"",wide:true},
+ {title:"Guest-style portrait",src:""},
+ {title:"Personal photography",src:""}
+];
+const DESIGNS=[
+ {title:"Event poster",src:"",wide:true},
+ {title:"Social media graphic",src:""},
+ {title:"Campaign graphic",src:""}
+];
+const VIDEOS=[
+ {title:"Shabiki TV story series",desc:"Swahili inspirational stories told through narration and archive photographs.",role:"Researched, scripted, narrated, edited",href:"https://youtu.be/Jog-8cf409c?si=okYBhrK41u5Zzqkn",label:"Watch on YouTube"},
+ {title:"Kenya Coast National Polytechnic",desc:"Campaign video and event coverage published on the institution's Facebook page.",role:"Shot, edited, published",href:"https://www.facebook.com/profile.php?id=100064046043198",label:"Open Facebook page"},
+ {title:"Event highlight video",desc:"A short film from an institutional event."},
+ {title:"Interview",desc:"An on-location interview, shot and edited."},
+ {title:"On-camera Swahili piece",desc:"Presenting a story to camera in Swahili."}
+];
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function frames(list){
+  return '<div class="gallery">'+list.map((p,i)=>{
+    const cls='shot'+(p.wide?' wide':'');
+    const inner=p.src?'<img src="'+esc(p.src)+'" alt="'+esc(p.title)+'" loading="lazy">':'<span class="empty">Photo to be added</span>';
+    const frame=p.src?'<button type="button" class="'+cls+'" data-src="'+esc(p.src)+'" aria-label="View '+esc(p.title)+' larger">'+inner+'</button>':'<div class="'+cls+'">'+inner+'</div>';
+    return '<figure class="frame">'+frame+'<figcaption><b>'+esc(p.title)+'</b>'+(p.exif?'<span class="exif">'+esc(p.exif)+'</span>':'')+'</figcaption></figure>';
+  }).join('')+'</div>';
+}
+function videos(){
+  return '<div class="videos">'+VIDEOS.map(v=>'<div class="vid"><b>'+esc(v.title)+'</b><span>'+esc(v.desc)+'</span>'+(v.role?'<span class="role">'+esc(v.role)+'</span>':'')+
+    (v.href?'<a href="'+esc(v.href)+'" target="_blank" rel="noopener">'+esc(v.label)+'</a>':'<span class="pending">Link to be added</span>')+'</div>').join('')+'</div>';
+}
+function contact(){
+  const rows=[["Email","hazardki9@gmail.com"],["Phone","+254 704 750 597"]];
+  return '<div class="contact">'+rows.map(r=>'<div class="crow"><span>'+r[0]+'</span><code>'+r[1]+'</code><button class="copy" type="button" data-copy="'+r[1]+'">Copy</button></div>').join('')+
+  '<div class="crow"><span>LinkedIn</span><a href="https://www.linkedin.com/in/morris-k-7a5ba01b1/" target="_blank" rel="noopener">morris-k-7a5ba01b1</a></div>'+
+  '<div class="crow"><span>Based in</span><code>Mombasa, Kenya</code></div></div>';
+}
+
+const VIEWS={
+home:()=>`
+ <p class="eyebrow">Photographer · Videographer · Storyteller</p>
+ <h1>Pictures and stories that people stop for.</h1>
+ <p class="lede">I am the official photographer at Kenya Coast National Polytechnic, a freelance events and studio photographer, and a Swahili storyteller. I shoot, edit and publish my own work, from the first frame to the finished post.</p>
+ <div class="tiles">
+  <a class="tile" href="#photography"><b>Photography</b><span>Events, studio portraits, institutional coverage and personal photography.</span></a>
+  <a class="tile" href="#videography"><b>Videography</b><span>Event films, campaign video and storytelling.</span></a>
+  <a class="tile" href="#graphic-design"><b>Graphic design</b><span>Posters and social graphics for campaigns and events.</span></a>
+  <a class="tile" href="#storytelling"><b>Storytelling & voice</b><span>Swahili narration, news anchoring and the Shabiki TV series.</span></a>
+  <a class="tile" href="#marketing"><b>Digital marketing</b><span>Campaign results from the September 2026 intake.</span></a>
+  <a class="tile" href="#about"><b>About & contact</b><span>Experience, education and how to reach me.</span></a>
+ </div>`,
+photography:()=>`
+ <p class="eyebrow">Photography</p>
+ <h1>Events, studio and people.</h1>
+ <p class="lede">I photograph daily activity across the 11 departments of Kenya Coast National Polytechnic, cover institutional events, and take on freelance event, studio and personal photography on weekends.</p>
+ <h2>What I shoot</h2>
+ <ul class="plain">
+  <li><b>Institutional events.</b> Official photographer for the polytechnic, including events attended by the President of Kenya and the Principal Secretary for TVET. I shoot and publish the institution's own coverage.</li>
+  <li><b>Workshops and training.</b> Daily coverage across 11 departments.</li>
+  <li><b>Studio portraits.</b> Shot with a Canon R7, an 18–50mm lens and studio strobes.</li>
+  <li><b>Events and personal photography.</b> Private and public events, and personal photography for politicians.</li>
+ </ul>
+ <h2>Kit</h2>
+ <dl class="kit">
+  <dt>Cameras</dt><dd>Sony a7 III, Canon EOS R7, Canon EOS R50, Canon EOS 250D, Nikon D750, Nikon D7500, Nikon ZR</dd>
+  <dt>Lighting</dt><dd>Godox V1-N flash, Nikon SB-700 speedlight, studio strobes</dd>
+  <dt>Editing</dt><dd>Adobe Photoshop</dd>
+ </dl>
+ <h2>Selected work</h2>
+ ${frames(PHOTOS)}
+ <p class="note" style="margin-top:18px">Photos of clients and public figures are shown with permission.</p>`,
+videography:()=>`
+ <p class="eyebrow">Videography</p>
+ <h1>Shot, edited and published by one person.</h1>
+ <p class="lede">I plan, shoot, edit and post video myself for events, campaigns and Swahili storytelling. Video from the September 2026 campaign at Kenya Coast National Polytechnic drew 3.2 million views on Facebook and 538,600 on TikTok.</p>
+ <h2>Kit and editing</h2>
+ <dl class="kit">
+  <dt>Cameras</dt><dd>Sony a7 III, Canon EOS R7, Nikon ZR cinema camera, and the other bodies listed under Photography</dd>
+  <dt>Editing</dt><dd>Adobe Premiere Pro, CapCut</dd>
+  <dt>Formats</dt><dd>Short-form for Facebook, Instagram and TikTok, and longer stories for YouTube</dd>
+ </dl>
+ <h2>Selected work</h2>
+ ${videos()}`,
+"graphic-design":()=>`
+ <p class="eyebrow">Graphic design</p>
+ <h1>Posters and graphics that carry a message.</h1>
+ <p class="lede">I design posters and social media graphics for events and recruitment campaigns at Kenya Coast National Polytechnic, and match them to the video and photography I produce.</p>
+ <dl class="kit"><dt>Tools</dt><dd>Adobe Photoshop</dd></dl>
+ <h2>Selected work</h2>
+ ${frames(DESIGNS)}`,
+storytelling:()=>`
+ <p class="eyebrow">Storytelling & voice</p>
+ <h1>Swahili stories, told aloud.</h1>
+ <p class="lede">I write, narrate and edit Swahili stories, and I have anchored news to a live deadline. Swahili is my native language and I work in English fluently.</p>
+ <h2>Shabiki TV</h2>
+ <p>Since September 2022 I have produced an inspirational story series in Swahili. I research and script each episode, narrate it, and edit it around archive photographs chosen and sequenced to carry the story.</p>
+ <h2>Voice-over</h2>
+ <p>Freelance Swahili narration since 2020 for commercials, documentaries and corporate projects.</p>
+ <h2>News and radio</h2>
+ <p>From January 2020 to July 2023 I was news anchor and sports reporter at Mvita FM in Mombasa. I presented daily Swahili bulletins live, reported on politics, current affairs and sports, and hosted sports programmes.</p>
+ <h2>Watch and listen</h2>
+ ${videos()}`,
+marketing:()=>`
+ <p class="eyebrow">Digital marketing</p>
+ <h1>Content that moved people to apply.</h1>
+ <p class="lede">I led content and Meta Ads for the September 2026 intake campaign at Kenya Coast National Polytechnic (3 June to 30 September 2026), working with a team of three on applications and customer care.</p>
+ <div class="stats" style="margin-top:28px">
+  <div class="stat"><b>391 → 1,154</b><span>Successful applications, September 2025 to September 2026 (about 195%)</span></div>
+  <div class="stat"><b>3.2M</b><span>Facebook views</span></div>
+  <div class="stat"><b>538.6K</b><span>TikTok views</span></div>
+  <div class="stat"><b>3,800</b><span>Ad clicks to the online application portal</span></div>
+  <div class="stat"><b>501</b><span>New trainees at the new Kwale Campus, within 2,340 enrolments</span></div>
+ </div>
+ <h2>Audience growth</h2>
+ <div class="scroll"><table>
+  <thead><tr><th>Platform</th><th>Before</th><th>Now</th></tr></thead>
+  <tbody>
+   <tr><td>Facebook</td><td>16,425</td><td>19,525</td></tr>
+   <tr><td>TikTok</td><td>2,552</td><td>4,145</td></tr>
+   <tr><td>Instagram</td><td>1,565</td><td>1,788</td></tr>
+   <tr><td>X</td><td>1,392</td><td>1,581</td></tr>
+  </tbody></table></div>
+ <h2>Targeted promotion</h2>
+ <p>Ads for low-enrolment programmes lifted numbers: Marine Engineering enrolled 19 trainees against a usual 0 to 6, and Telecommunication Engineering enrolled 16 against about seven in other intakes. The ad budget was KSh 10,000, with leads costing KSh 10 to 22 each.</p>
+ <p class="note">Figures are from my report to the Deputy Principal Administration, dated 21 October 2026. The campaign was a team effort. I led content creation and the Meta Ads. The full report is available on request.</p>`,
+about:()=>`
+ <p class="eyebrow">About & contact</p>
+ <h1>Morris Kirimi</h1>
+ <p class="lede">Photographer, videographer and Swahili storyteller in Mombasa. Diploma in Broadcast Journalism. Fluent in English and Swahili.</p>
+ <h2>Experience</h2>
+ <div class="job"><b>Official Photographer, Videographer & Digital Content Creator</b><span class="when">Kenya Coast National Polytechnic · January 2024 to present</span></div>
+ <div class="job"><b>Freelance Photographer & Videographer</b><span class="when">Self-employed · October 2022 to present, weekends</span></div>
+ <div class="job"><b>Brand Ambassador & Model</b><span class="when">Steam Energy Drink, Kenya Wine Agencies Limited · freelance, October 2022 to present, weekends</span></div>
+ <div class="job"><b>Producer & Storyteller</b><span class="when">Shabiki TV · September 2022 to present</span></div>
+ <div class="job"><b>Freelance Voice-Over Artist</b><span class="when">Self-employed · 2020 to present</span></div>
+ <div class="job"><b>Model & Digital Marketer</b><span class="when">Boaduwaa Designs · September 2023 to September 2024</span></div>
+ <div class="job"><b>News Anchor & Sports Reporter</b><span class="when">Mvita FM, Mombasa · January 2020 to July 2023</span></div>
+ <h2>Education</h2>
+ <div class="job"><b>Diploma in Broadcast Journalism</b><span class="when">Kenya Coast National Polytechnic · 2020 to 2023</span></div>
+ <div class="job"><b>Fundamentals of Digital Marketing</b><span class="when">Google Mobile Academy · 2024 to 2025</span></div>
+ <h2>Contact</h2>
+ ${contact()}`
+};
+
+const nav=document.getElementById('nav'),main=document.getElementById('main');
+nav.innerHTML=PAGES.map(p=>'<a href="#'+p[0]+'" data-p="'+p[0]+'">'+p[1]+'</a>').join('');
+function show(){
+  let h=(location.hash||'#home').slice(1); if(!VIEWS[h]) h='home';
+  main.innerHTML='<section class="view on">'+VIEWS[h]()+'</section>';
+  nav.querySelectorAll('a').forEach(a=>a.toggleAttribute('aria-current',false)||(a.dataset.p===h&&a.setAttribute('aria-current','page')));
+  document.title=(h==='home'?'':PAGES.find(p=>p[0]===h)[1]+' · ')+'Morris Kirimi Portfolio';
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',show); show();
+
+main.addEventListener('click',e=>{
+  const c=e.target.closest('[data-copy]');
+  if(c){
+    const v=c.dataset.copy,done=()=>{c.textContent='Copied';setTimeout(()=>c.textContent='Copy',1500)};
+    const sel=()=>{const r=document.createRange();r.selectNodeContents(c.parentNode.querySelector('code'));const s=getSelection();s.removeAllRanges();s.addRange(r);c.textContent='Selected'};
+    try{navigator.clipboard.writeText(v).then(done,sel)}catch(_){sel()}
+    return;
+  }
+  const s=e.target.closest('[data-src]');
+  if(s){const lb=document.getElementById('lb');lb.querySelector('img').src=s.dataset.src;lb.classList.add('on')}
+});
+const lb=document.getElementById('lb');
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+
+document.getElementById('theme').addEventListener('click',()=>{
+  const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  r.dataset.theme=dark?'light':'dark';
+});
+</script>
+
+</body></html>
